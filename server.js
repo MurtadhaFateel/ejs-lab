@@ -62,4 +62,15 @@ app.get('/menu', (req, res) => {
     })
 })
 
+app.get('/menu/:category', (req, res) => {
+    let selectedCategory = RESTAURANT.menu.filter((category) => {
+        return category.category === req.params.category
+    }) 
+
+    res.render('category.ejs', {
+        menuItems: selectedCategory,   
+        categoryName: req.params.category.charAt(0).toUpperCase()+req.params.category.slice(1)
+    })
+})
+
 app.listen(3000)
